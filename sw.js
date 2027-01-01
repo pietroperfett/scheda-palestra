@@ -1,6 +1,6 @@
 /* Service worker: shell offline, solo richieste GET stesso dominio.
    Le chiamate verso ntfy.sh non passano mai da qui. */
-const CACHE = 'gym-v20';
+const CACHE = 'gym-v21';
 const SHELL = [
   './',
   'index.html',
@@ -15,7 +15,16 @@ const SHELL = [
   'manifest.webmanifest',
   'apple-touch-icon.png',
   'icon-192.png',
-  'icon-512.png'
+  'icon-512.png',
+  'fonts/barlow-400-latin.woff2',
+  'fonts/barlow-500-latin.woff2',
+  'fonts/barlow-600-latin.woff2',
+  'fonts/barlow-700-latin.woff2',
+  'fonts/barlow-condensed-600-latin.woff2',
+  'fonts/barlow-condensed-700-latin.woff2',
+  'fonts/barlow-condensed-800-latin.woff2',
+  'fonts/barlow-condensed-700-italic-latin.woff2',
+  'fonts/barlow-condensed-800-italic-latin.woff2'
 ];
 
 self.addEventListener('install', e => {

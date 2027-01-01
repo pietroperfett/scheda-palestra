@@ -71,6 +71,8 @@ function sess() {
   const day = S.days.find(x => x.id === c.day);
   if (!day) return home();
   const al = pc()[2] === 100;
+  let nxt = null;
+  c.ex.forEach((x, xi) => x.sets.forEach((s, si) => { if (!nxt && !s.d) nxt = [xi, si]; }));
   const cards = c.ex.map((x, xi) => {
     const e = day.ex.find(y => y.id === x.id);
     if (!e) return '';
@@ -79,12 +81,12 @@ function sess() {
     const sets = x.sets.map((s, si) => {
       const dis = s.d ? ' disabled' : '';
       const a = `data-x="${xi}" data-s="${si}"`;
-      const cls = s.d === 1 ? ' ok' : s.d === 2 ? ' no' : '';
+      const cls = s.d === 1 ? ' ok' : s.d === 2 ? ' no' : (nxt && nxt[0] === xi && nxt[1] === si ? ' next' : '');
       const ckLabel = s.d === 1 ? 'Segna come non fatta' : s.d === 2 ? 'Ripristina serie' : 'Segna come completata';
       const rLabel = `RIR serie ${si + 1}: ${s.q == null ? 'non impostato' : s.q}`;
       return `<div class="set${cls}" data-set="${xi}:${si}">
         <div class="set-top">
-          <span class="set-n">Serie ${si + 1}</span>
+          <span class="set-n"><b>${si + 1}</b> Serie</span>
           <button type="button" class="rr${s.q == null ? '' : ' on'}" data-a="rr" ${a}${dis} aria-label="${rLabel}"><small>RIR</small><b>${s.q == null ? '–' : s.q}</b></button>
           <button type="button" class="ck" data-a="ck" ${a} aria-label="${ckLabel}">${s.d === 2 ? ICON('x',18) : ICON('check',18)}</button>
         </div>
