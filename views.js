@@ -86,7 +86,7 @@ function sess() {
       const rLabel = `RIR serie ${si + 1}: ${s.q == null ? 'non impostato' : s.q}`;
       return `<div class="set${cls}" data-set="${xi}:${si}">
         <div class="set-top">
-          <span class="set-n"><b>${si + 1}</b> Serie</span>
+          <span class="set-n">Serie ${si + 1}</span>
           <button type="button" class="rr${s.q == null ? '' : ' on'}" data-a="rr" ${a}${dis} aria-label="${rLabel}"><small>RIR</small><b>${s.q == null ? '–' : s.q}</b></button>
           <button type="button" class="ck" data-a="ck" ${a} aria-label="${ckLabel}">${s.d === 2 ? ICON('x',18) : ICON('check',18)}</button>
         </div>
